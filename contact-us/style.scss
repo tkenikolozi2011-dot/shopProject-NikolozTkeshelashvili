@@ -1,0 +1,22 @@
+@use "base" as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .navBar {
+    display: none;
+  }
+
+  .burgerBar {
+    display: flex;
+  }
+  .burger-icon {
+    display: flex;
+  }
+}
