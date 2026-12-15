@@ -32,7 +32,8 @@ function cardRender(data) {
     des.classList.add("product-desc");
 
     const rating = document.createElement("p");
-    rating.textContent = items.rating;
+    const ratingNum = Number(items.rating);
+    rating.textContent = Math.round(ratingNum) + "⭐";
     rating.classList.add("product-rating");
 
     const stock = document.createElement("p");

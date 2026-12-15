@@ -16,19 +16,6 @@ fetch("https://shopapi.stepacademy.ge/api/products", {
     console.log(list.data.items);
   });
 
-fetch("https://shopapi.stepacademy.ge/api/products", {
-  method: "GET",
-  headers: {
-    "X-STEP-KEY": APIkey,
-    "Content-Type": "application/json",
-  },
-})
-  .then((resp) => resp.json())
-  .then((list) => {
-    cardRender(list.data.items);
-    console.log(list.data.items);
-  });
-
 function cardRender(data) {
   data.forEach((items) => {
     const card = document.createElement("div");
@@ -47,7 +34,8 @@ function cardRender(data) {
     des.classList.add("product-desc");
 
     const rating = document.createElement("p");
-    rating.textContent = items.rating;
+    const ratingNum = Number(items.rating);
+    rating.textContent = Math.round(ratingNum) + "⭐";
     rating.classList.add("product-rating");
 
     const stock = document.createElement("p");
