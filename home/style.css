@@ -31,7 +31,7 @@
 
 .burgerBar {
   display: none;
-  position: absolute;
+  position: fixed;
   top: 65px;
   right: 0;
   width: 100%;
@@ -39,6 +39,7 @@
   background-color: #152040;
   padding: 20px;
   justify-content: center;
+  z-index: 999;
   transform: translateX(100%);
   transition: transform 0.4s ease-in-out;
 }
@@ -61,25 +62,93 @@
 
 footer {
   background-color: #152040;
-  height: 3rem;
+  min-height: 5rem;
+  padding: 15px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-footer .navBarFut {
+footer .navBarFut ul {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  gap: 15px;
 }
-footer .navBarFut a {
+footer .navBarFut ul a {
   text-decoration: none;
   color: white;
-  margin: 10px;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.product-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 4px 0 0;
+}
+
+.product-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.product-rating,
+.product-stock {
+  font-size: 0.85rem;
+  color: #334155;
+  margin: 0;
+}
+
+.product-price {
+  width: 100%;
+  margin-top: auto;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {

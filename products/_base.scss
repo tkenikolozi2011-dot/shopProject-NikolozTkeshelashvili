@@ -1,0 +1,88 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  background-color: #152040;
+  width: 100%;
+  height: 65px;
+}
+
+.logodiv {
+  color: white;
+  margin: 10px;
+}
+
+.navBar {
+  display: flex;
+  margin: 20px;
+  a {
+    text-decoration: none;
+    color: white;
+    margin: 10px;
+  }
+}
+
+.burger-icon {
+  display: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.burgerBar {
+  display: none;
+  position: fixed;
+  top: 65px;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #152040;
+  padding: 20px;
+  justify-content: center;
+  z-index: 999;
+  transform: translateX(100%);
+  transition: transform 0.4s ease-in-out;
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+  }
+}
+
+.active {
+  transform: translateX(0);
+}
+
+footer {
+  background-color: #152040;
+  min-height: 5rem;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .navBarFut ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 15px;
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+  }
+}
