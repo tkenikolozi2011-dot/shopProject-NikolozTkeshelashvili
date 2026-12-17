@@ -125,6 +125,10 @@ footer .navBarFut ul a {
   margin: 4px 0 0;
 }
 
+a {
+  text-decoration: none;
+}
+
 .product-desc {
   font-size: 0.8rem;
   color: #64748b;
@@ -158,6 +162,18 @@ footer .navBarFut ul a {
     display: flex;
   }
   .product-price .burger-icon {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .navBar {
+    display: none;
+  }
+  .burgerBar {
+    display: flex;
+  }
+  .burger-icon {
     display: flex;
   }
 }/*# sourceMappingURL=style.css.map */

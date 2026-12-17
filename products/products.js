@@ -1,4 +1,4 @@
-const APIkey = "50e65f65-b44b-4655-9a9a-c0c35bf5550b";
+const APIkey = "1b04eeb4-a438-4292-8137-54a3d1c403a3";
 const allCards = document.querySelector(".allCards");
 
 fetch("https://shopapi.stepacademy.ge/api/products?Take=40", {
@@ -23,8 +23,9 @@ function cardRender(data) {
     img.setAttribute("src", items.imageUrl);
     img.classList.add("product-img");
 
-    const name = document.createElement("h2");
+    const name = document.createElement("a");
     name.textContent = items.name;
+    name.href = `../details/details.html?id=${items.id}`;
     name.classList.add("product-title");
 
     const des = document.createElement("p");

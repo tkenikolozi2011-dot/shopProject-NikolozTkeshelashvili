@@ -1,4 +1,4 @@
-const APIkey = "50e65f65-b44b-4655-9a9a-c0c35bf5550b";
+const APIkey = "1b04eeb4-a438-4292-8137-54a3d1c403a3";
 const burgerIcon = document.querySelector("#burgerIcon");
 const burgerMenu = document.querySelector("#burgerMenu");
 const cardList = document.querySelector(".card-list");
@@ -25,9 +25,9 @@ function cardRender(data) {
     img.setAttribute("src", items.imageUrl);
     img.classList.add("product-img");
 
-    const name = document.createElement("h2");
+    const name = document.createElement("a");
     name.textContent = items.name;
-    name.classList.add("product-title");
+    name.href = `/details/details.html?id=${items.id}`;
 
     const des = document.createElement("p");
     des.textContent = items.category.description;

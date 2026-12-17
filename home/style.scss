@@ -31,7 +31,9 @@
   font-size: 1rem;
 }
 
-.heroH1, .heroH2, .heroP {
+.heroH1,
+.heroH2,
+.heroP {
   color: white;
   margin: 35px;
 }
@@ -72,6 +74,10 @@
   font-weight: 700;
   color: #0f172a;
   margin: 4px 0 0;
+}
+
+a {
+  text-decoration: none;
 }
 
 .product-desc {

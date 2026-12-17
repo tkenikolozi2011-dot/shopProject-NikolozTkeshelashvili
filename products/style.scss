@@ -46,6 +46,10 @@
   margin: 4px 0 0;
 }
 
+a {
+  text-decoration: none;
+}
+
 .product-desc {
   font-size: 0.8rem;
   color: #64748b;
@@ -82,5 +86,17 @@
     .burger-icon {
       display: flex;
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .navBar {
+    display: none;
+  }
+  .burgerBar {
+    display: flex;
+  }
+  .burger-icon {
+    display: flex;
   }
 }

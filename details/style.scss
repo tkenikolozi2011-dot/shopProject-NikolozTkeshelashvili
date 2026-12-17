@@ -1,0 +1,166 @@
+@use "base" as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+.details {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  font-family: sans-serif;
+}
+
+.imgParams {
+  flex: 1;
+  background-color: #f4f6fa;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.infoParams {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.detail-category {
+  font-size: 13px;
+  font-weight: bold;
+  color: #3a5ba0;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.detail-title {
+  font-size: 32px;
+  color: #152040;
+  margin: 0;
+}
+
+.detail-rating {
+  font-size: 15px;
+  font-weight: 600;
+  color: #152040;
+  margin: 0;
+}
+
+.detail-price {
+  font-size: 30px;
+  font-weight: 800;
+  color: #152040;
+  margin: 5px 0;
+}
+
+.detail-stock {
+  background-color: #e6eefc;
+  color: #152040;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detail-stock.out-of-stock {
+  background-color: #fde8e8;
+  color: #b91c1c;
+}
+
+.detail-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4a5568;
+  margin: 10px 0;
+}
+
+.qty-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #152040;
+  margin: 10px 0 0 0;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 25px;
+  padding: 5px 12px;
+  gap: 18px;
+}
+
+.qty-box button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #152040;
+  cursor: pointer;
+}
+
+.qty-box span {
+  font-weight: bold;
+  color: #152040;
+}
+
+.actions-box {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.add-to-cart-btn {
+  flex: 1;
+  background-color: #152040;
+  color: #ffffff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #22356b;
+}
+
+.fav-btn {
+  width: 52px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 20px;
+  color: #152040;
+  cursor: pointer;
+}
+
+.fav-btn:hover {
+  border-color: #152040;
+}
+
+@media (max-width: 768px) {
+  .navBar {
+    display: none;
+  }
+  .burgerBar {
+    display: flex;
+  }
+  .burger-icon {
+    display: flex;
+  }
+}
