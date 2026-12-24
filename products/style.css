@@ -86,6 +86,13 @@ footer .navBarFut ul a {
   box-sizing: border-box;
 }
 
+.takeSelect {
+  display: block;
+  margin: 0 auto;
+  margin-top: 50px;
+  padding: 10px 20px;
+}
+
 .allCards {
   display: flex;
   flex-wrap: wrap;
@@ -154,16 +161,16 @@ a {
   letter-spacing: 0.4px;
   cursor: pointer;
 }
-@media (max-width: 768px) {
-  .product-price .navBar {
-    display: none;
-  }
-  .product-price .burgerBar {
-    display: flex;
-  }
-  .product-price .burger-icon {
-    display: flex;
-  }
+
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.prevBtn, .nextBtn {
+  padding: 8px 16px;
 }
 
 @media (max-width: 768px) {

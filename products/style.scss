@@ -8,6 +8,13 @@
   box-sizing: border-box;
 }
 
+.takeSelect {
+  display: block;
+  margin: 0 auto;
+  margin-top: 50px;
+  padding: 10px 20px;
+}
+
 .allCards {
   display: flex;
   flex-wrap: wrap;
@@ -74,19 +81,17 @@ a {
   font-weight: 700;
   letter-spacing: 0.4px;
   cursor: pointer;
+}
 
-  @media (max-width: 768px) {
-    .navBar {
-      display: none;
-    }
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
 
-    .burgerBar {
-      display: flex;
-    }
-    .burger-icon {
-      display: flex;
-    }
-  }
+.prevBtn, .nextBtn {
+  padding: 8px 16px;
 }
 
 @media (max-width: 768px) {

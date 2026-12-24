@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./style.css" />
-    <script src="products.js" defer></script>
+    <script type="module" src="products.js" defer></script>
     <title>TechShop</title>
   </head>
   <body>
@@ -44,12 +44,17 @@
     </header>
 
     <main>
-      <select class="tekSelect">
+      <select class="takeSelect">
         <option value="10">10</option>
         <option value="25">25</option>
         <option value="50">50</option>
       </select>
       <section class="allCards"></section>
+      <div class="btns">
+        <button class="prevBtn">before</button>
+        <span class="pageNumber">1</span>
+        <button class="nextBtn">next</button>
+      </div>
     </main>
 
     <footer>

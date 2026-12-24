@@ -1,21 +1,22 @@
-import { getData } from "./api";
+import { getData } from "./api.js";
+
 const burgerIcon = document.querySelector("#burgerIcon");
 const burgerMenu = document.querySelector("#burgerMenu");
 const cardList = document.querySelector(".card-list");
 
 async function getProducts() {
   try {
-    const list = await getData(`https://shopapi.stepacademy.ge/api/products`);
-    console.log(list.data.items);
+    const list = await getData("https://shopapi.stepacademy.ge/api/products");
+
+    console.log(list.data);
     cardRender(list.data.items);
-    
   } catch (error) {
+    console.error(error);
     cardList.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
   }
 }
 
 function cardRender(data) {
-  cardList.replaceChildren();
   data.forEach((items) => {
     const card = document.createElement("div");
     card.classList.add("product-card");

@@ -1,21 +1,23 @@
-const APIkey = "1b04eeb4-a438-4292-8137-54a3d1c403a3";
+import { getData } from "../api.js";
 const imgParams = document.querySelector(".imgParams");
 const infoParams = document.querySelector(".infoParams");
+const details = document.querySelector(".details");
 const params = new URLSearchParams(window.location.search);
+
 const id = params.get("id");
 
-fetch(`https://shopapi.stepacademy.ge/api/products/${id}`, {
-  method: "GET",
-  headers: {
-    "X-STEP-KEY": APIkey,
-    "Content-Type": "application/json",
-  },
-})
-  .then((resp) => resp.json())
-  .then((result) => {
-    console.log(result.data);
-    cardDetails(result.data);
-  });
+async function getProducts() {
+  try {
+    const list = await getData(
+      `https://shopapi.stepacademy.ge/api/products/${id}`,
+    );
+
+    console.log(list.data);
+    cardDetails(list.data);
+  } catch (error) {
+    details.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
+  }
+}
 
 function cardDetails(item) {
   const mainImg = document.createElement("img");
@@ -122,3 +124,6 @@ function cardDetails(item) {
 burgerIcon.addEventListener("click", () => {
   burgerMenu.classList.toggle("active");
 });
+
+
+getProducts();
