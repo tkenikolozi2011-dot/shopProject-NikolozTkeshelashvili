@@ -1,4 +1,4 @@
-const API_KEY = "0ba441e4-9d65-4499-a808-cd705a36171e";
+const API_KEY = "396f8b5a-818b-4716-accc-6b1dd2107245";
 
 export async function getData(url) {
   try {

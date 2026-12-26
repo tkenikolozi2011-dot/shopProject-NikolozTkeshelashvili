@@ -4,15 +4,16 @@ const takeSelect = document.querySelector(".takeSelect");
 const prevBtn = document.querySelector(".prevBtn");
 const nextBtn = document.querySelector(".nextBtn");
 const pageNumber = document.querySelector(".pageNumber");
+const searchInput = document.querySelector(".searchInput");
+const searchForm = document.querySelector(".searchForm");
 let page = 1;
 
 async function getProducts() {
   try {
     const take = takeSelect.value;
-    const list =
-      await getData(`https://shopapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}
-`);
-
+    let url = `https://shopapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}`;
+    if (searchInput.value) url += `&query=${searchInput.value}`;
+    const list = await getData(url);
     console.log(list.data.items);
     cardRender(list.data.items);
     pageNumber.textContent = page;
@@ -65,6 +66,12 @@ burgerIcon.addEventListener("click", () => {
 });
 
 takeSelect.addEventListener("change", getProducts);
+
+searchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  page = 1;
+  getProducts();
+});
 
 nextBtn.addEventListener("click", () => {
   page++;
