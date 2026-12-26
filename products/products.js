@@ -12,7 +12,7 @@ async function getProducts() {
   try {
     const take = takeSelect.value;
     let url = `https://shopapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}`;
-    if (searchInput.value) url += `&query=${searchInput.value}`;
+    if (searchInput.value) url = `https://shopapi.stepacademy.ge/api/products/search?query=${searchInput.value}`;
     const list = await getData(url);
     console.log(list.data.items);
     cardRender(list.data.items);
