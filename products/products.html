@@ -45,9 +45,42 @@
 
     <main>
       <form class="searchForm">
-        <input class="searchInput" type="search" >
+        <input class="searchInput" type="search" />
         <button class="submitBtn">Search</button>
       </form>
+      <form class="filterForm">
+        <input type="text" class="brandInput" placeholder="Brand" />
+
+        <select class="inStockSelect">
+          <option value="">In Stock All</option>
+          <option value="true">In Stock</option>
+          <option value="false">Out of Stock</option>
+        </select>
+
+        <input
+          type="text"
+          class="sortByInput"
+          placeholder="Sort By (e.g. price)"
+        />
+
+        <select class="categorySelect">
+          <option value="">All Categories</option>
+        </select>
+
+        <input type="number" class="minRatingInput" placeholder="Min Rating" />
+        <input type="number" class="minPriceInput" placeholder="Min Price" />
+        <input type="number" class="maxPriceInput" placeholder="Max Price" />
+
+        <select class="sortDescendingSelect">
+          <option value="">Sort Order</option>
+          <option value="true">Descending</option>
+          <option value="false">Ascending</option>
+        </select>
+
+        <button type="submit">Filter</button>
+        <button type="button" class="clearBtn">Clear</button>
+      </form>
+
       <select class="takeSelect">
         <option value="10">10</option>
         <option value="25">25</option>

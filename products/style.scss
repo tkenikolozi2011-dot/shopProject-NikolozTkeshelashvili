@@ -40,6 +40,64 @@
   }
 }
 
+.filterForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background-color: #2563eb;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+}
+
+.filterForm input,
+.filterForm select {
+  flex: 1 1 180px;
+  padding: 10px 12px;
+  background-color: #0e162b;
+  color: #ffffff;
+  border: 1px solid #2b3d6b;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.filterForm button {
+  flex: 1 1 140px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterForm button {
+  background-color: #02122b;
+  color: #ffffff;
+}
+
+.filterForm .clearBtn {
+  background-color: #02122b;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .filterForm {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .filterForm input,
+  .filterForm select,
+  .filterForm button {
+    flex: none;
+    width: 100%;
+  }
+}
+
 .takeSelect {
   display: block;
   margin: 0 auto;

@@ -6,19 +6,57 @@ const nextBtn = document.querySelector(".nextBtn");
 const pageNumber = document.querySelector(".pageNumber");
 const searchInput = document.querySelector(".searchInput");
 const searchForm = document.querySelector(".searchForm");
+const filterForm = document.querySelector(".filterForm");
+const brandInput = document.querySelector(".brandInput");
+const inStockSelect = document.querySelector(".inStockSelect");
+const sortByInput = document.querySelector(".sortByInput");
+const categorySelect = document.querySelector(".categorySelect");
+const minRatingInput = document.querySelector(".minRatingInput");
+const minPriceInput = document.querySelector(".minPriceInput");
+const maxPriceInput = document.querySelector(".maxPriceInput");
+const sortDescendingSelect = document.querySelector(".sortDescendingSelect");
+const clearBtn = document.querySelector(".clearBtn");
 let page = 1;
+
+async function getCategories() {
+  const list = await getData("https://shopapi.stepacademy.ge/api/categories");
+
+  list.data.forEach((el) => {
+    const option = document.createElement("option");
+    option.value = el.id;
+    option.textContent = el.name;
+    categorySelect.append(option);
+  });
+}
 
 async function getProducts() {
   try {
     const take = takeSelect.value;
     let url = `https://shopapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}`;
-    if (searchInput.value) url = `https://shopapi.stepacademy.ge/api/products/search?query=${searchInput.value}`;
+
+    if (searchInput.value) {
+      url = `https://shopapi.stepacademy.ge/api/products/search?query=${searchInput.value}`;
+    } else {
+      if (brandInput.value) url += `&Brand=${brandInput.value}`;
+      if (inStockSelect.value) url += `&InStock=${inStockSelect.value}`;
+      if (sortByInput.value) url += `&SortBy=${sortByInput.value}`;
+      if (categorySelect.value) url += `&CategoryId=${categorySelect.value}`;
+      if (minRatingInput.value) url += `&MinRating=${minRatingInput.value}`;
+      if (minPriceInput.value) url += `&MinPrice=${minPriceInput.value}`;
+      if (maxPriceInput.value) url += `&MaxPrice=${maxPriceInput.value}`;
+      if (sortDescendingSelect.value)
+        url += `&SortDescending=${sortDescendingSelect.value}`;
+    }
+
+    console.log(url);
     const list = await getData(url);
     console.log(list.data.items);
-    cardRender(list.data.items);
+
     pageNumber.textContent = page;
     prevBtn.disabled = page === 1;
     nextBtn.disabled = !list.data.hasMore;
+
+    cardRender(list.data.items);
   } catch (error) {
     allCards.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
   }
@@ -83,4 +121,17 @@ prevBtn.addEventListener("click", () => {
   getProducts();
 });
 
+filterForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  page = 1;
+  getProducts();
+});
+
+clearBtn.addEventListener("click", () => {
+  filterForm.reset();
+  page = 1;
+  getProducts();
+});
+
 getProducts();
+getCategories();
