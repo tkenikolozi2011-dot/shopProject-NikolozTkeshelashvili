@@ -1,4 +1,4 @@
-import { postData, putData } from "../api";
+import { postData, putData } from "../api.js";
 
 const registerBox = document.querySelector(".registerBox");
 const registerForm = document.querySelector(".registerForm");
@@ -16,7 +16,7 @@ registerForm.addEventListener("submit", async (e) => {
 
   let userData = {
     firstName: firstName.value,
-    secondName: secondName.value,
+    lastName: lastName.value,
     email: email.value,
     password: password.value,
   };
@@ -32,16 +32,17 @@ registerForm.addEventListener("submit", async (e) => {
 
     msg.textContent = "Success";
   } catch (error) {
+    console.log(error);
     msg.textContent = "Register failed";
   }
 });
 
-verifyBox.addEventListener("sumbit", async (e) => {
+verifyForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   let userData = {
     email: email.value,
-    password: password.value.trim(),
+    code: code.value.trim(),
   };
 
   try {
@@ -51,10 +52,10 @@ verifyBox.addEventListener("sumbit", async (e) => {
     );
     msg.textContent = "Success";
     setTimeout(() => {
-      window.location.href = "signin.html";
+      window.location.href = "../signin/signin.html";
     }, 3000);
   } catch (error) {
     console.log(error);
-    msg.textContent = "Incorrect code, failed."
+    msg.textContent = "Incorrect code, failed.";
   }
 });

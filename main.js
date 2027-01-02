@@ -3,6 +3,18 @@ import { getData } from "./api.js";
 const burgerIcon = document.querySelector("#burgerIcon");
 const burgerMenu = document.querySelector("#burgerMenu");
 const cardList = document.querySelector(".card-list");
+const guestLinks = document.querySelector(".guestLinks");
+const logoutBtn = document.querySelector(".logoutBtn");
+
+function checkUser() {
+  if (localStorage.getItem("accessToken")) {
+    guestLinks.hidden = true;
+    logoutBtn.hidden = false;
+  } else {
+    guestLinks.hidden = false;
+    logoutBtn.hidden = true;
+  }
+}
 
 async function getProducts() {
   try {
@@ -55,4 +67,11 @@ burgerIcon.addEventListener("click", () => {
   burgerMenu.classList.toggle("active");
 });
 
+logoutBtn.addEventListener("click", () => {
+  localStorage.clear();
+
+  checkUser();
+});
+
 getProducts();
+checkUser();
