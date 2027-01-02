@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="register.js"></script>
+    <title>TechShop</title>
+  </head>
+  <body>
+    <div class="auth">
+      <div class="registerBox">
+        <h1>Register</h1>
+
+        <form class="registerForm">
+          <input
+            type="text"
+            class="firstName"
+            placeholder="First name"
+            required
+          />
+          <input type="text" class="lastName" placeholder="Last name" />
+          <input type="email" class="email" placeholder="email" />
+          <input type="password" class="password" placeholder="password" />
+          <button>Submit</button>
+        </form>
+      </div>
+
+      <div class="verifyBox" hidden>
+        <h1>Verify</h1>
+        <form class="verifyForm">
+          <input type="text" class="code" placeholder="code" />
+          <button>Submit</button>
+        </form>
+      </div>
+
+      <a href="../signin/signin.html">უკვე მაქვს ანგარიში</a>
+      <p class="msg"></p>
+    </div>
+  </body>
+</html>
